@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Oxford Test of English</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f3f8;
+      color: #2c3e50;
+      padding: 20px;
+    }
+
+    .calculator {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      overflow: hidden;
+    }
+
+    /* ── Cabecera ── */
+    .header {
+      background: linear-gradient(135deg, #002147 0%, #003a80 100%);
+      color: #fff;
+      padding: 26px 32px;
+      text-align: center;
+    }
+    .header h1 { font-size: 1.35rem; font-weight: 700; margin-bottom: 5px; }
+    .header p  { font-size: 0.85rem; opacity: 0.82; }
+
+    /* ── Cuerpo ── */
+    .body { padding: 26px 30px; }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #002147;
+      margin-bottom: 16px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid #e4e9f0;
+    }
+
+    /* ── Tarjeta de sesión ── */
+    .session-card {
+      border: 1.5px solid #d6dde8;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #fafbfd;
+      position: relative;
+    }
+
+    .session-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .session-badge {
+      background: #002147;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .session-date {
+      flex: 1;
+    }
+
+    .session-date label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5a6a7a;
+      margin-bottom: 4px;
+    }
+
+    .session-date input[type="date"] {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1.5px solid #c8d0db;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      color: #2c3e50;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    .session-date input[type="date"]:focus {
+      outline: none;
+      border-color: #002147;
+    }
+
+    .btn-remove-session {
+      background: none;
+      border: none;
+      color: #b0bec5;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 4px 6px;
+      border-radius: 5px;
+      transition: color 0.15s, background 0.15s;
+      line-height: 1;
+      align-self: flex-start;
+      margin-top: 18px;
+    }
+    .btn-remove-session:hover { color: #c0392b; background: #fdecea; }
+
+    /* ── Selector de tipo ── */
+    .type-selector label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5a6a7a;
+      margin-bottom: 8px;
+    }
+
+    .type-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .type-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1.5px solid #d6dde8;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      font-size: 0.87rem;
+      user-select: none;
+      background: #fff;
+    }
+    .type-option:hover { border-color: #002147; background: #f0f4fa; }
+    .type-option.selected { border-color: #002147; background: #eef3fb; }
+    .type-option input[type="radio"],
+    .type-option input[type="checkbox"] {
+      accent-color: #002147;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Submódulos */
+    .modules-group {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: #f4f7fb;
+      border-radius: 7px;
+      border: 1.5px solid #d6dde8;
+    }
+    .modules-group.visible { display: block; }
+    .modules-group-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #5a6a7a;
+      margin-bottom: 8px;
+    }
+    .modules-checkboxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .module-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: background 0.12s;
+    }
+    .module-check:hover { background: #e4ecf7; }
+    .module-check input[type="checkbox"] {
+      accent-color: #002147;
+      width: 15px;
+      height: 15px;
+    }
+
+    /* ── Botones ── */
+    .btn-add-session {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1.5px dashed #002147;
+      color: #002147;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 2px;
+      transition: background 0.15s;
+    }
+    .btn-add-session:hover { background: #eef2f7; }
+    .btn-add-session:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .btn-calculate {
+      width: 100%;
+      background: linear-gradient(135deg, #002147 0%, #003a80 100%);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 9px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 22px;
+      transition: opacity 0.2s, transform 0.1s;
+      letter-spacing: 0.2px;
+    }
+    .btn-calculate:hover { opacity: 0.91; transform: translateY(-1px); }
+    .btn-calculate:active { transform: translateY(0); }
+
+    /* ── Resultado ── */
+    .result-box {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      font-size: 0.91rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .result-box.ok      { background: #eafaf1; border: 1.5px solid #27ae60; color: #1a6b3c; }
+    .result-box.wait    { background: #fef9e7; border: 1.5px solid #f39c12; color: #7d5a00; }
+    .result-box.error   { background: #fdecea; border: 1.5px solid #c0392b; color: #7b1a1a; }
+
+    .result-icon  { font-size: 1.4rem; margin-bottom: 7px; display: block; }
+    .result-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 5px; }
+    .rule-detail  {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(0,0,0,0.09);
+      font-size: 0.82rem;
+      opacity: 0.82;
+    }
+
+    .btn-reset {
+      display: none;
+      width: 100%;
+      margin-top: 11px;
+      background: none;
+      border: 1.5px solid #d0d7de;
+      color: #555;
+      padding: 10px;
+      border-radius: 7px;
+      font-size: 0.87rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-reset:hover { background: #f4f6f9; }
+
+    /* ── Nota de reglas ── */
+    .rules-info {
+      margin-top: 18px;
+      padding: 13px 15px;
+      background: #f0f4f8;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      color: #5a6a7a;
+      line-height: 1.55;
+    }
+    .rules-info strong { color: #002147; }
+
+    /* ── Responsive ── */
+    @media (max-width: 500px) {
+      .body { padding: 18px 14px; }
+      .modules-checkboxes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="calculator">
+  <div class="header">
+    <h1>Calculadora Oxford Test of English</h1>
+    <p>Comprueba cuándo puedes volver a examinarte según las reglas oficiales de Oxford</p>
+  </div>
+  <div class="body">
+    <div class="section-title">Introduce tus sesiones de examen anteriores</div>
+
+    <div id="sessions-container"></div>
+
+    <button class="btn-add-session" id="btn-add" onclick="addSession()">
+      + Añadir otra sesión
+    </button>
+
+    <button class="btn-calculate" onclick="calculate()">
+      Calcular próxima fecha disponible
+    </button>
+
+    <div class="result-box" id="result-box">
+      <span class="result-icon"  id="result-icon"></span>
+      <div class="result-title"  id="result-title"></div>
+      <div id="result-text"></div>
+      <div class="rule-detail"   id="rule-detail"></div>
+    </div>
+
+    <button class="btn-reset" id="btn-reset" onclick="resetAll()">
+      ↺ Empezar de nuevo
+    </button>
+
+    <div class="rules-info">
+      <strong>Reglas oficiales Oxford (aplicadas automáticamente):</strong><br>
+      • <strong>Regla de las 8 semanas:</strong> máximo 2 sesiones en cualquier período de 8 semanas.<br>
+      • <strong>Regla de los 12 meses:</strong> máximo 4 sesiones en cualquier período de 12 meses.<br>
+      Cada sesión cuenta como 1 ocasión, independientemente de si se hace el examen completo o varios módulos sueltos en ese día.
+      Estas reglas se aplican conjuntamente a toda la suite Oxford Test of English (OTE, OTE for Schools, OTE Advanced).
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── Constantes ────────────────────────────────────────────────────────────────
+const MAX_SESSIONS = 4;
+const MS_DAY = 86400000;
+let sessionCount = 0;
+let sessionIds = []; // IDs activos
+
+// ─── Arranque ──────────────────────────────────────────────────────────────────
+window.onload = () => addSession();
+
+// ─── Añadir sesión ─────────────────────────────────────────────────────────────
+function addSession() {
+  const active = document.querySelectorAll('.session-card').length;
+  if (active >= MAX_SESSIONS) return;
+
+  sessionCount++;
+  const id = sessionCount;
+  sessionIds.push(id);
+
+  const container = document.getElementById('sessions-container');
+  const card = document.createElement('div');
+  card.className = 'session-card';
+  card.id = 'session-' + id;
+
+  card.innerHTML = `
+    <div class="session-header">
+      <span class="session-badge" id="badge-${id}">Sesión ${active + 1}</span>
+      <div class="session-date">
+        <label for="date-${id}">Fecha de la sesión</label>
+        <input type="date" id="date-${id}" max="${todayStr()}" />
+      </div>
+      <button class="btn-remove-session" onclick="removeSession(${id})" title="Eliminar sesión">✕</button>
+    </div>
+
+    <div class="type-selector">
+      <label>¿Qué hiciste en esta sesión?</label>
+      <div class="type-options">
+
+        <label class="type-option" onclick="selectType(${id},'ote_full',this)">
+          <input type="radio" name="type-${id}" value="ote_full" />
+          OTE Completo <small style="color:#7a8a9a;margin-left:4px">(Oxford Test of English)</small>
+        </label>
+
+        <label class="type-option" onclick="selectType(${id},'ote_adv_full',this)">
+          <input type="radio" name="type-${id}" value="ote_adv_full" />
+          OTE Advanced Completo
+        </label>
+
+        <label class="type-option" id="modules-option-${id}" onclick="selectType(${id},'modules',this)">
+          <input type="radio" name="type-${id}" value="modules" />
+          Módulos sueltos
+        </label>
+
+      </div>
+
+      <!-- Submódulos (visible solo si se elige "Módulos sueltos") -->
+      <div class="modules-group" id="modules-group-${id}">
+        <div class="modules-group-label">Selecciona los módulos realizados en esta sesión:</div>
+        <div class="modules-checkboxes">
+          <label class="module-check">
+            <input type="checkbox" name="mod-${id}" value="speaking" /> Speaking
+          </label>
+          <label class="module-check">
+            <input type="checkbox" name="mod-${id}" value="writing" /> Writing
+          </label>
+          <label class="module-check">
+            <input type="checkbox" name="mod-${id}" value="reading" /> Reading
+          </label>
+          <label class="module-check">
+            <input type="checkbox" name="mod-${id}" value="listening" /> Listening
+          </label>
+        </div>
+      </div>
+    </div>
+  `;
+
+  container.appendChild(card);
+  updateAddButton();
+  renumberBadges();
+}
+
+// ─── Seleccionar tipo ──────────────────────────────────────────────────────────
+function selectType(id, value, clickedLabel) {
+  // Marcar visualmente
+  const card = document.getElementById('session-' + id);
+  card.querySelectorAll('.type-option').forEach(el => el.classList.remove('selected'));
+  clickedLabel.classList.add('selected');
+
+  // Marcar el radio
+  const radio = clickedLabel.querySelector('input[type="radio"]');
+  if (radio) radio.checked = true;
+
+  // Mostrar/ocultar submódulos
+  const group = document.getElementById('modules-group-' + id);
+  if (value === 'modules') {
+    group.classList.add('visible');
+  } else {
+    group.classList.remove('visible');
+    // Desmarcar checkboxes
+    card.querySelectorAll(`input[name="mod-${id}"]`).forEach(cb => cb.checked = false);
+  }
+}
+
+// ─── Eliminar sesión ───────────────────────────────────────────────────────────
+function removeSession(id) {
+  const card = document.getElementById('session-' + id);
+  if (card) card.remove();
+  sessionIds = sessionIds.filter(x => x !== id);
+  renumberBadges();
+  updateAddButton();
+}
+
+function renumberBadges() {
+  const cards = document.querySelectorAll('.session-card');
+  cards.forEach((card, i) => {
+    const idMatch = card.id.match(/session-(\d+)/);
+    if (idMatch) {
+      const badge = document.getElementById('badge-' + idMatch[1]);
+      if (badge) badge.textContent = 'Sesión ' + (i + 1);
+    }
+  });
+}
+
+function updateAddButton() {
+  const active = document.querySelectorAll('.session-card').length;
+  document.getElementById('btn-add').disabled = active >= MAX_SESSIONS;
+}
+
+// ─── Cálculo ───────────────────────────────────────────────────────────────────
+function calculate() {
+  const cards = document.querySelectorAll('.session-card');
+  const sessions = [];
+
+  for (const card of cards) {
+    const idMatch = card.id.match(/session-(\d+)/);
+    if (!idMatch) continue;
+    const n = idMatch[1];
+
+    // Fecha
+    const dateVal = document.getElementById('date-' + n)?.value;
+    if (!dateVal) {
+      showError('Por favor, introduce la fecha de todas las sesiones añadidas.');
+      return;
+    }
+
+    // Tipo
+    const radios = card.querySelectorAll(`input[name="type-${n}"]`);
+    let selectedType = null;
+    for (const r of radios) { if (r.checked) { selectedType = r.value; break; } }
+    if (!selectedType) {
+      showError('Por favor, indica qué hiciste en cada sesión (examen completo o módulos sueltos).');
+      return;
+    }
+
+    // Si módulos sueltos, verificar al menos uno marcado
+    if (selectedType === 'modules') {
+      const checked = card.querySelectorAll(`input[name="mod-${n}"]:checked`);
+      if (checked.length === 0) {
+        showError('Por favor, selecciona al menos un módulo para la sesión que marcaste como "Módulos sueltos".');
+        return;
+      }
+    }
+
+    sessions.push({ date: new Date(dateVal + 'T00:00:00'), type: selectedType });
+  }
+
+  if (sessions.length === 0) {
+    showError('Añade al menos una sesión para calcular.');
+    return;
+  }
+
+  // Validar fechas no futuras
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (const s of sessions) {
+    if (s.date > today) {
+      showError('Las fechas deben ser anteriores o iguales a hoy.');
+      return;
+    }
+  }
+
+  // Ordenar por fecha
+  sessions.sort((a, b) => a.date - b.date);
+
+  // ── Regla 8 semanas: máx 2 sesiones en cualquier ventana de 56 días ──────────
+  let earliest8w = null;
+  for (let i = 0; i < sessions.length; i++) {
+    for (let j = i + 1; j < sessions.length; j++) {
+      const diff = (sessions[j].date - sessions[i].date) / MS_DAY;
+      if (diff < 56) {
+        // Hay 2 sesiones en menos de 56 días → bloqueado hasta sessions[i].date + 56
+        const next = addDays(sessions[i].date, 56);
+        if (!earliest8w || next > earliest8w) earliest8w = next;
+      }
+    }
+  }
+
+  // ── Regla 12 meses: máx 4 sesiones en cualquier ventana de 365 días ──────────
+  let earliest12m = null;
+  if (sessions.length >= 4) {
+    for (let i = 0; i <= sessions.length - 4; i++) {
+      const oldest = sessions[i].date;
+      const fourth = sessions[i + 3].date;
+      const diff = (fourth - oldest) / MS_DAY;
+      if (diff < 365) {
+        const next = addDays(oldest, 365);
+        if (!earliest12m || next > earliest12m) earliest12m = next;
+      }
+    }
+  }
+
+  // ── Resultado ─────────────────────────────────────────────────────────────────
+  const blockDate = laterDate(earliest8w, earliest12m);
+
+  const box   = document.getElementById('result-box');
+  const icon  = document.getElementById('result-icon');
+  const title = document.getElementById('result-title');
+  const text  = document.getElementById('result-text');
+  const det   = document.getElementById('rule-detail');
+
+  box.className = 'result-box';
+  box.style.display = 'block';
+  document.getElementById('btn-reset').style.display = 'block';
+
+  if (!blockDate || blockDate <= today) {
+    box.classList.add('ok');
+    icon.textContent  = '✅';
+    title.textContent = '¡Puedes examinarte ahora!';
+    text.textContent  = 'No hay ningún período de espera activo. Puedes reservar tu próxima sesión cuando quieras.';
+  } else {
+    box.classList.add('wait');
+    icon.textContent  = '⏳';
+    title.textContent = 'Debes esperar hasta el ' + formatDate(blockDate);
+    text.textContent  =
+      'La próxima fecha en la que puedes realizar cualquier examen o módulo de la suite Oxford Test of English es el ' +
+      formatDate(blockDate) + '.';
+  }
+
+  // Detalle de reglas
+  const lines = ['Sesiones introducidas: ' + sessions.length + '.'];
+  if (earliest8w) {
+    lines.push('Regla 8 semanas: tienes 2 sesiones en menos de 8 semanas → libre a partir del ' + formatDate(earliest8w) + '.');
+  } else {
+    lines.push('Regla 8 semanas: sin restricción activa.');
+  }
+  if (earliest12m) {
+    lines.push('Regla 12 meses: tienes 4 sesiones en menos de 12 meses → libre a partir del ' + formatDate(earliest12m) + '.');
+  } else {
+    lines.push('Regla 12 meses: sin restricción activa.');
+  }
+  det.textContent = lines.join(' ');
+}
+
+// ─── Helpers ───────────────────────────────────────────────────────────────────
+function addDays(date, days) { return new Date(date.getTime() + days * MS_DAY); }
+function laterDate(a, b) { if (!a) return b; if (!b) return a; return a > b ? a : b; }
+function todayStr() { return new Date().toISOString().split('T')[0]; }
+function formatDate(d) {
+  return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function showError(msg) {
+  const box = document.getElementById('result-box');
+  box.className = 'result-box error';
+  box.style.display = 'block';
+  document.getElementById('result-icon').textContent  = '⚠️';
+  document.getElementById('result-title').textContent = 'Atención';
+  document.getElementById('result-text').textContent  = msg;
+  document.getElementById('rule-detail').textContent  = '';
+}
+
+function resetAll() {
+  document.getElementById('sessions-container').innerHTML = '';
+  sessionCount = 0;
+  sessionIds   = [];
+  const box = document.getElementById('result-box');
+  box.style.display = 'none';
+  box.className = 'result-box';
+  document.getElementById('btn-reset').style.display = 'none';
+  document.getElementById('btn-add').disabled = false;
+  addSession();
+}
+</script>
+</body>
+</html>
